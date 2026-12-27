@@ -1,4 +1,8 @@
-# swarm-scheduler-lab
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
+<h1 align="center">
+  <img src="assets/swarm-scheduler-lab-wordmark.png" width="620" alt="Swarm Scheduler Lab — 两只蚂蚁托起项目名和甘特图">
+</h1>
 
 在相同候选评估与模型调用预算下，比较单 Agent、独立多 Agent、分群协作能否找到更好的 Job Shop 调度规则。本项目是 **受限调度规则搜索**：Agent 只提出具有固定字段的 JSON 权重策略，可信的本地程序执行策略，独立校验器检查调度并重新计算 makespan。CPU 批量计算每个候选的分数，不为每一道工序调用模型。
 
