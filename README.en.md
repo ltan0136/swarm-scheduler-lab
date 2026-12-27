@@ -65,6 +65,16 @@ Run the tests with this command.
 
 CI uses the same installation, test, and offline smoke commands. It saves the smoke output for inspection and never reads credentials for real models.
 
+## Reschedule after a machine becomes unavailable
+
+```bash
+python -m swarm_scheduler_lab.reschedule --at 15 --machine 2 --duration 18 > repair.json
+```
+
+The default is FT06 dispatched by shortest processing time. Supply `--input plan.json` with an `instance` and optional existing `schedule`, or use `--policy policy.json` to dispatch with frozen search weights. Machines are zero-indexed.
+
+Started operations stay fixed. Maintenance waits for the current operation to finish. Compare a delay-only plan preserving sequences with a CP-SAT replan minimizing makespan, then the number of changed starts. Both are independently checked against the original constraints, history and outage. The JSON lists changes and the effective downtime. If the solver finds no incumbent in time, use the verified delay-only plan. This models non-preemptive maintenance. Reordering may also improve the original plan independently of the outage.
+
 ## Experimental design
 
 Each job consists of operations that must run in order. Each operation has a designated machine and a positive integer processing time. Operations on the same machine cannot overlap. The objective is to minimize the **makespan**, the time at which the last operation finishes.
