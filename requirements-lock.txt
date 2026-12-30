@@ -27,7 +27,7 @@ pip==26.2
 pluggy==1.7.0
 protobuf==5.29.6
 psutil==7.2.2
-pyarrow==20.0.0
+pyarrow==26.0.1
 Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
